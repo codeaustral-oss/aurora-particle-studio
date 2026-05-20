@@ -1,0 +1,248 @@
+#root {
+  min-height: 100dvh;
+}
+
+.studio-shell {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(246, 211, 101, 0.14), transparent 28rem),
+    radial-gradient(circle at 82% 70%, rgba(123, 223, 242, 0.12), transparent 26rem),
+    #090a0d;
+  color: #f8f3e8;
+  min-height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
+.viewport {
+  inset: 0;
+  position: fixed;
+}
+
+.viewport canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.control-panel {
+  background: rgba(13, 15, 18, 0.78);
+  border: 1px solid rgba(248, 243, 232, 0.12);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 28px 70px rgba(0, 0, 0, 0.35);
+  left: 24px;
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  padding: 18px;
+  position: fixed;
+  top: 24px;
+  width: min(360px, calc(100vw - 48px));
+}
+
+.brand-row {
+  align-items: center;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 38px 1fr;
+  margin-bottom: 20px;
+}
+
+.mark {
+  align-items: center;
+  background: #f6d365;
+  border-radius: 8px;
+  color: #15120b;
+  display: grid;
+  height: 38px;
+  justify-content: center;
+  width: 38px;
+}
+
+.brand-row p,
+.section-kicker {
+  margin: 0;
+}
+
+.brand-row p {
+  font-size: 0.98rem;
+  font-weight: 760;
+  letter-spacing: 0;
+}
+
+.brand-row span:last-child {
+  color: rgba(248, 243, 232, 0.62);
+  display: block;
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+.panel-section {
+  border-top: 1px solid rgba(248, 243, 232, 0.11);
+  display: grid;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.section-kicker {
+  color: rgba(248, 243, 232, 0.58);
+  font-size: 0.72rem;
+  font-weight: 760;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.segmented-control {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px;
+}
+
+button {
+  font: inherit;
+}
+
+.segmented-control button,
+.action-grid button,
+.palette {
+  align-items: center;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.segmented-control button {
+  background: transparent;
+  color: rgba(248, 243, 232, 0.62);
+  padding: 9px 8px;
+  text-transform: capitalize;
+}
+
+.segmented-control button.active {
+  background: #f6d365;
+  color: #15120b;
+}
+
+.segmented-control button:active,
+.action-grid button:active,
+.palette:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.palette-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.palette {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(248, 243, 232, 0.74);
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  min-height: 60px;
+  padding: 10px;
+  text-align: left;
+}
+
+.palette.active {
+  border-color: rgba(246, 211, 101, 0.62);
+  color: #f8f3e8;
+}
+
+.palette span {
+  display: flex;
+}
+
+.palette i {
+  border-radius: 999px;
+  display: block;
+  height: 15px;
+  margin-right: -3px;
+  width: 15px;
+}
+
+.range-control {
+  display: grid;
+  gap: 8px;
+}
+
+.range-control > span {
+  align-items: center;
+  color: rgba(248, 243, 232, 0.7);
+  display: flex;
+  font-size: 0.82rem;
+  justify-content: space-between;
+}
+
+.range-control strong {
+  color: #f8f3e8;
+  font-variant-numeric: tabular-nums;
+  font-weight: 720;
+}
+
+.range-control input {
+  accent-color: #f6d365;
+  width: 100%;
+}
+
+.action-grid {
+  border-top: 1px solid rgba(248, 243, 232, 0.11);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 16px;
+}
+
+.action-grid button {
+  background: rgba(248, 243, 232, 0.1);
+  color: #f8f3e8;
+  display: inline-flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 12px;
+}
+
+.action-grid button:hover {
+  background: rgba(248, 243, 232, 0.16);
+}
+
+.readout {
+  align-items: center;
+  background: rgba(13, 15, 18, 0.64);
+  border: 1px solid rgba(248, 243, 232, 0.12);
+  border-radius: 8px;
+  bottom: 24px;
+  color: rgba(248, 243, 232, 0.72);
+  display: flex;
+  gap: 14px;
+  padding: 12px 14px;
+  position: fixed;
+  right: 24px;
+}
+
+.readout strong {
+  color: #f8f3e8;
+}
+
+@media (max-width: 760px) {
+  .control-panel {
+    bottom: 16px;
+    left: 16px;
+    max-height: 48dvh;
+    top: auto;
+    width: calc(100vw - 32px);
+  }
+
+  .readout {
+    bottom: auto;
+    justify-content: space-between;
+    left: 16px;
+    right: 16px;
+    top: 16px;
+  }
+}

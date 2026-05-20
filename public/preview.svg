@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#090A0D"/>
+  <circle cx="710" cy="310" r="210" fill="#F6D365" fill-opacity=".13"/>
+  <circle cx="785" cy="340" r="150" fill="#7BDFF2" fill-opacity=".14"/>
+  <g stroke="#F8F3E8" stroke-opacity=".32">
+    <ellipse cx="745" cy="318" rx="270" ry="82"/>
+    <ellipse cx="745" cy="318" rx="220" ry="64" transform="rotate(24 745 318)"/>
+    <ellipse cx="745" cy="318" rx="190" ry="52" transform="rotate(-31 745 318)"/>
+  </g>
+  <g fill="#F8F3E8">
+    <circle cx="647" cy="286" r="3"/>
+    <circle cx="778" cy="249" r="2.4"/>
+    <circle cx="849" cy="353" r="3.6"/>
+    <circle cx="698" cy="404" r="2.8"/>
+    <circle cx="900" cy="286" r="2.2"/>
+  </g>
+  <rect x="66" y="72" width="328" height="486" rx="10" fill="#0D0F12" stroke="#F8F3E8" stroke-opacity=".15"/>
+  <rect x="96" y="110" width="48" height="48" rx="8" fill="#F6D365"/>
+  <rect x="96" y="198" width="244" height="12" rx="6" fill="#F8F3E8" fill-opacity=".36"/>
+  <rect x="96" y="246" width="188" height="12" rx="6" fill="#F8F3E8" fill-opacity=".26"/>
+  <rect x="96" y="294" width="224" height="12" rx="6" fill="#F8F3E8" fill-opacity=".3"/>
+  <rect x="96" y="368" width="112" height="42" rx="8" fill="#F6D365"/>
+  <rect x="222" y="368" width="112" height="42" rx="8" fill="#F8F3E8" fill-opacity=".09"/>
+  <text x="96" y="470" fill="#F8F3E8" font-family="Arial, sans-serif" font-size="34" font-weight="700">Aurora Particle Studio</text>
+</svg>

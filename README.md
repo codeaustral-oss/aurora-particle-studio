@@ -2,6 +2,8 @@
 
 A browser-based Three.js particle system editor for sketching luminous nebula presets, exporting JSON settings, and saving PNG stills.
 
+Live demo: https://codeaustral-oss.github.io/aurora-particle-studio/
+
 ![Aurora Particle Studio interface](./public/preview.svg)
 
 ## Why it exists

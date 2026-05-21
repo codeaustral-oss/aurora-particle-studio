@@ -4,9 +4,13 @@
   "description": "A browser-based Three.js particle system editor for designing luminous nebula presets.",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://codeaustral-oss.github.io/aurora-particle-studio/",
   "repository": {
     "type": "git",
     "url": "https://github.com/codeaustral-oss/aurora-particle-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codeaustral-oss/aurora-particle-studio/issues"
   },
   "keywords": [
     "threejs",

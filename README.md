@@ -1,5 +1,8 @@
 # Aurora Particle Studio
 
+[![CI](https://github.com/codeaustral-oss/aurora-particle-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/codeaustral-oss/aurora-particle-studio/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-f6d365)](https://codeaustral-oss.github.io/aurora-particle-studio/)
+
 A browser-based Three.js particle system editor for sketching luminous nebula presets, exporting JSON settings, and saving PNG stills.
 
 Live demo: https://codeaustral-oss.github.io/aurora-particle-studio/
@@ -15,8 +18,9 @@ Most particle demos are beautiful but hard to remix. Aurora Particle Studio is a
 - Three procedural particle shapes: nebula, vortex, and shell.
 - Live sliders for density, radius, turbulence, spin, opacity, and point size.
 - Curated color palettes with deterministic seeded generation.
-- JSON preset export for sharing and versioning looks.
+- JSON preset import/export for sharing and versioning looks.
 - PNG export for quick visual snapshots.
+- Keyboard shortcuts: `1`/`2`/`3` switch shape, `R` rerolls the seed, `0` resets.
 - GitHub Pages workflow included for instant hosted demos.
 
 ## Quick start

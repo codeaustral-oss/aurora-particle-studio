@@ -1,5 +1,6 @@
 import './App.css'
-import { Download, ImageDown, RefreshCw, Shuffle, Sparkles } from 'lucide-react'
+import { Download, ImageDown, RefreshCw, Shuffle, Sparkles, Upload } from 'lucide-react'
+import type { ChangeEvent } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 
@@ -39,6 +40,28 @@ const initialSettings: ParticleSettings = {
   seed: 43821,
   palette: palettes[0].name,
   shape: 'nebula',
+}
+
+function clamp(value: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, value))
+}
+
+function normalizeSettings(input: unknown): ParticleSettings {
+  const source = typeof input === 'object' && input ? input as Partial<ParticleSettings> : {}
+  const shape = source.shape && ['nebula', 'vortex', 'shell'].includes(source.shape) ? source.shape : initialSettings.shape
+  const palette = palettes.some((item) => item.name === source.palette) ? source.palette! : initialSettings.palette
+
+  return {
+    count: clamp(Number(source.count) || initialSettings.count, 1800, 14000),
+    radius: clamp(Number(source.radius) || initialSettings.radius, 3, 11),
+    spin: clamp(Number(source.spin) || initialSettings.spin, 0, 1.8),
+    turbulence: clamp(Number(source.turbulence) || initialSettings.turbulence, 0, 1.6),
+    size: clamp(Number(source.size) || initialSettings.size, 0.012, 0.09),
+    opacity: clamp(Number(source.opacity) || initialSettings.opacity, 0.35, 1),
+    seed: Math.round(clamp(Number(source.seed) || initialSettings.seed, 1, 99999)),
+    palette,
+    shape,
+  }
 }
 
 function createRandom(seed: number) {
@@ -145,6 +168,7 @@ function RangeControl({ label, value, min, max, step, onChange, format }: RangeC
 
 function App() {
   const mountRef = useRef<HTMLDivElement | null>(null)
+  const presetInputRef = useRef<HTMLInputElement | null>(null)
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null)
   const settingsRef = useRef<ParticleSettings>(initialSettings)
   const [settings, setSettings] = useState<ParticleSettings>(initialSettings)
@@ -153,6 +177,23 @@ function App() {
   useEffect(() => {
     settingsRef.current = settings
   }, [settings])
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLButtonElement) {
+        return
+      }
+
+      if (event.key === '1') updateSetting('shape', 'nebula')
+      if (event.key === '2') updateSetting('shape', 'vortex')
+      if (event.key === '3') updateSetting('shape', 'shell')
+      if (event.key.toLowerCase() === 'r') updateSetting('seed', Math.floor(Math.random() * 90000) + 10000)
+      if (event.key.toLowerCase() === '0') setSettings(initialSettings)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
 
   useEffect(() => {
     const container = mountRef.current
@@ -276,6 +317,21 @@ function App() {
     link.download = `aurora-preset-${settings.seed}.json`
     link.click()
     URL.revokeObjectURL(url)
+  }
+
+  const importPreset = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      try {
+        setSettings(normalizeSettings(JSON.parse(String(reader.result))))
+      } catch {
+        window.alert('This preset file could not be read.')
+      }
+      event.target.value = ''
+    }
+    reader.readAsText(file)
   }
 
   const exportImage = () => {
@@ -410,10 +466,15 @@ function App() {
             <Download size={16} />
             Preset
           </button>
+          <button type="button" onClick={() => presetInputRef.current?.click()}>
+            <Upload size={16} />
+            Import
+          </button>
           <button type="button" onClick={exportImage}>
             <ImageDown size={16} />
             PNG
           </button>
+          <input ref={presetInputRef} className="hidden-input" type="file" accept="application/json,.json" onChange={importPreset} />
         </div>
       </aside>
 

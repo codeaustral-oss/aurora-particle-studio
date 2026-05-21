@@ -211,6 +211,10 @@ button {
   background: rgba(248, 243, 232, 0.16);
 }
 
+.hidden-input {
+  display: none;
+}
+
 .readout {
   align-items: center;
   background: rgba(13, 15, 18, 0.64);
